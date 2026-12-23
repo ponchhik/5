@@ -1,0 +1,2 @@
+{"schema_version": 1, "bookings": [{"id": 1, "type": "NO_SUCH_TYPE", "room": "Альфа", "employee": "Иванов И.",
+  "start": "2026-10-05T10:00:00", "end": "2026-10-05T11:00:00"}]}

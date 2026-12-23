@@ -1,0 +1,61 @@
+### GET: все брони
+GET http://localhost:8080/api/bookings
+
+### GET: фильтр по комнате
+GET http://localhost:8080/api/bookings?room=Альфа
+
+### GET: одна бронь
+GET http://localhost:8080/api/bookings/3
+
+### GET: пересечения с интервалом
+GET http://localhost:8080/api/bookings/overlapping?from=2026-11-23T09:30:00
+
+### GET: проверка конфликта комнаты
+GET http://localhost:8080/api/bookings/conflict?room=Альфа&from=2026-11-23T09:30:00&to=2026-11-23T10:00:00
+
+### POST: создать бронь
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "type": "SINGLE",
+  "room": "Дельта",
+  "employee": "Орлов К.",
+  "start": "2026-11-23T13:00:00",
+  "end": "2026-11-23T14:00:00",
+  "comment": "Планирование релиза"
+}
+
+### POST: конфликт
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{
+  "type": "SINGLE",
+  "room": "Альфа",
+  "employee": "Тест",
+  "start": "2026-11-23T09:30:00",
+  "end": "2026-11-23T10:00:00",
+  "comment": "Проверка конфликта"
+}
+
+### PUT: попытка изменить PAST id=1
+PUT http://localhost:8080/api/bookings/1
+Content-Type: application/json
+
+{
+  "type": "PAST",
+  "room": "Альфа",
+  "employee": "Иванов И.",
+  "start": "2025-03-03T09:00:00",
+  "end": "2025-03-03T10:30:00"
+}
+
+### DELETE: удалить id=3
+DELETE http://localhost:8080/api/bookings/3
+
+### POST: экспорт JSON
+POST http://localhost:8080/api/export?format=json
+
+### POST: экспорт бинарного файла
+POST http://localhost:8080/api/export?format=bin
